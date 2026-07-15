@@ -1,0 +1,30 @@
+{
+  "sections": {
+    "elara-landing": {
+      "type": "elara-landing",
+      "blocks": {
+        "trust-1": { "type": "trust_item", "settings": { "text": "Fruiting body, never mycelium" } },
+        "trust-2": { "type": "trust_item", "settings": { "text": "Third-party tested" } },
+        "trust-3": { "type": "trust_item", "settings": { "text": "Roasted in the EU" } },
+        "trust-4": { "type": "trust_item", "settings": { "text": "Letterbox delivery" } },
+        "history-1": { "type": "history_card", "settings": { "text": "1,000+ years in Chinese tradition" } },
+        "history-2": { "type": "history_card", "settings": { "text": "Yamabushitake in Japan (named after mountain monks)" } },
+        "history-3": { "type": "history_card", "settings": { "text": "A prized food across East Asia" } },
+        "science-1": { "type": "science_point", "settings": { "text": "Hericenones and erinacines — in lab studies, shown to stimulate nerve growth factor (NGF) synthesis." } },
+        "science-2": { "type": "science_point", "settings": { "text": "A growing body of research, including early human trials — though much more is needed." } },
+        "science-3": { "type": "science_point", "settings": { "text": "Our position: no health claims, ever. Just very good coffee with a properly dosed, lab-tested extract — a Certificate of Analysis is published for every batch." } },
+        "faq-1": { "type": "faq_item", "settings": { "question": "Does it taste like mushrooms?", "answer": "No. It's a water extract used at a dose that disappears into a specialty roast." } },
+        "faq-2": { "type": "faq_item", "settings": { "question": "What exactly is in the blend?", "answer": "100% arabica plus a lion's mane fruiting-body extract, standardised for beta-glucans. Every batch ships with its own Certificate of Analysis." } },
+        "faq-3": { "type": "faq_item", "settings": { "question": "When will my order ship?", "answer": "The first batch ships in 6–8 weeks. You can get a full refund anytime before it ships." } },
+        "faq-4": { "type": "faq_item", "settings": { "question": "Can I skip a delivery?", "answer": "Yes — skip, pause or cancel in one click, anytime." } }
+      },
+      "block_order": [
+        "trust-1", "trust-2", "trust-3", "trust-4",
+        "history-1", "history-2", "history-3",
+        "science-1", "science-2", "science-3",
+        "faq-1", "faq-2", "faq-3", "faq-4"
+      ]
+    }
+  },
+  "order": ["elara-landing"]
+}

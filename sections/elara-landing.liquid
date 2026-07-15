@@ -1,0 +1,847 @@
+{% comment %}
+  ELARA — Functional Coffee. Founding-members waitlist landing section.
+
+  Before launch:
+  1) Upload a licensed lion's mane (Hericium erinaceus) photo in the
+     theme customizer → this section → "Lion's mane photo".
+  2) Set the real Terms / Privacy / Contact links in this section's
+     "Footer" settings (URL fields).
+  3) Once a manufacturer and delivery date are confirmed, replace the
+     founding-member email waitlist below with a real product + paid
+     pre-order checkout.
+{% endcomment %}
+
+{%- liquid
+  assign sid = section.id
+-%}
+
+<div class="elara" style="--elara-cream:{{ section.settings.color_cream }};--elara-terracotta:{{ section.settings.color_terracotta }};--elara-espresso:{{ section.settings.color_espresso }};--elara-brown:{{ section.settings.color_secondary_brown }};--elara-muted:{{ section.settings.color_muted_brown }};">
+
+  <header class="elara-header">
+    <div class="elara-container elara-header__inner">
+      <a href="#elara-top-{{ sid }}" class="elara-logo">ELARA<span class="elara-logo__descriptor">Functional Coffee</span></a>
+      <nav class="elara-nav" aria-label="Section navigation">
+        <a href="#elara-blend-{{ sid }}">{{ section.settings.nav_link_1_text }}</a>
+        <a href="#elara-science-{{ sid }}">{{ section.settings.nav_link_2_text }}</a>
+      </nav>
+      <a href="#elara-email-{{ sid }}" class="elara-btn elara-btn--outline elara-btn--small elara-js-scroll" data-elara-scroll-target="elara-email-input-{{ sid }}">
+        {{ section.settings.header_cta_text }}
+      </a>
+    </div>
+  </header>
+
+  <main id="elara-top-{{ sid }}">
+
+    <section class="elara-hero">
+      <div class="elara-container elara-hero__inner">
+        <div class="elara-hero__copy">
+          <span class="elara-badge">{{ section.settings.hero_badge_text }}</span>
+          <h1 class="elara-h1">{{ section.settings.hero_headline }}</h1>
+          <p class="elara-hero__tagline">{{ section.settings.hero_tagline }}</p>
+          <p class="elara-hero__paragraph">{{ section.settings.hero_paragraph }}</p>
+          <div class="elara-hero__actions">
+            <a href="#elara-email-{{ sid }}" class="elara-btn elara-btn--primary elara-js-scroll" data-elara-scroll-target="elara-email-input-{{ sid }}">
+              {{ section.settings.hero_cta_text }}
+            </a>
+            <p class="elara-price-note">{{ section.settings.hero_price_note }}</p>
+          </div>
+        </div>
+        <div class="elara-hero__visual" aria-hidden="true">
+          <div class="elara-bag">
+            <div class="elara-bag__fold"></div>
+            <div class="elara-bag__body">
+              <span class="elara-bag__wordmark">ELARA</span>
+              <span class="elara-bag__descriptor">Functional Coffee</span>
+              <span class="elara-bag__valve"></span>
+              <span class="elara-bag__weight">250g</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="elara-trust" aria-label="Key facts">
+      <div class="elara-container elara-trust__inner">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'trust_item' -%}
+            <div class="elara-trust__item" {{ block.shopify_attributes }}>
+              <svg class="elara-trust__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>{{ block.settings.text }}</span>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </section>
+
+    <section class="elara-section" id="elara-blend-{{ sid }}">
+      <div class="elara-container elara-section--narrow">
+        <p class="elara-eyebrow">{{ section.settings.explainer_eyebrow }}</p>
+        <h2 class="elara-h2">{{ section.settings.explainer_heading }}</h2>
+        <p class="elara-body">{{ section.settings.explainer_body }}</p>
+      </div>
+    </section>
+
+    <section class="elara-section elara-lions-mane">
+      <div class="elara-container elara-lions-mane__grid">
+        <div class="elara-lions-mane__media">
+          {%- if section.settings.lions_mane_image -%}
+            <img
+              src="{{ section.settings.lions_mane_image | image_url: width: 900 }}"
+              alt="{{ section.settings.lions_mane_image.alt | default: section.settings.lions_mane_heading }}"
+              width="{{ section.settings.lions_mane_image.width }}"
+              height="{{ section.settings.lions_mane_image.height }}"
+              loading="lazy"
+              class="elara-lions-mane__img"
+            >
+          {%- else -%}
+            {%- comment -%} TODO: upload a licensed lion's mane (Hericium erinaceus) photo via the theme customizer. {%- endcomment -%}
+            <div class="elara-lions-mane__placeholder">
+              <span>Add a lion&rsquo;s mane photo in the theme customizer</span>
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="elara-lions-mane__copy">
+          <p class="elara-eyebrow">{{ section.settings.lions_mane_eyebrow }}</p>
+          <h2 class="elara-h2">{{ section.settings.lions_mane_heading }}</h2>
+          <p class="elara-body">{{ section.settings.lions_mane_body }}</p>
+          <div class="elara-callout">
+            <span class="elara-callout__label">Key difference</span>
+            <p>{{ section.settings.lions_mane_callout_text }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="elara-section elara-history">
+      <div class="elara-container">
+        <p class="elara-eyebrow">{{ section.settings.history_eyebrow }}</p>
+        <h2 class="elara-h2">{{ section.settings.history_heading }}</h2>
+        <div class="elara-history__grid">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'history_card' -%}
+              <div class="elara-history__card" {{ block.shopify_attributes }}>
+                <p>{{ block.settings.text }}</p>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </section>
+
+    <section class="elara-section elara-science" id="elara-science-{{ sid }}">
+      <div class="elara-container elara-section--narrow">
+        <div class="elara-science__panel">
+          <p class="elara-eyebrow">{{ section.settings.science_eyebrow }}</p>
+          <h2 class="elara-h2">{{ section.settings.science_heading }}</h2>
+          <p class="elara-science__intro">{{ section.settings.science_intro }}</p>
+          <ul class="elara-science__list">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'science_point' -%}
+                <li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="elara-section">
+      <div class="elara-container elara-section--narrow">
+        <p class="elara-eyebrow">{{ section.settings.notsupp_eyebrow }}</p>
+        <h2 class="elara-h2">{{ section.settings.notsupp_heading }}</h2>
+        <p class="elara-body">{{ section.settings.notsupp_body }}</p>
+      </div>
+    </section>
+
+    <section class="elara-email" id="elara-email-{{ sid }}">
+      <div class="elara-container elara-email__inner">
+        <h2 class="elara-h2 elara-h2--on-dark">{{ section.settings.email_heading }}</h2>
+        <p class="elara-email__body">{{ section.settings.email_body }}</p>
+        <p class="elara-email__spots">{{ section.settings.email_spots_left }}</p>
+
+        {%- form 'customer', id: 'ElaraFoundingForm', class: 'elara-form' -%}
+          <input type="hidden" name="contact[tags]" value="founding-member">
+
+          {%- if form.posted_successfully? -%}
+            <div class="elara-form__success" role="status">
+              {{ section.settings.email_success_text }}
+            </div>
+          {%- else -%}
+            <div class="elara-form__row">
+              <label for="elara-email-input-{{ sid }}" class="visually-hidden">Email address</label>
+              <input
+                type="email"
+                inputmode="email"
+                autocomplete="email"
+                required
+                id="elara-email-input-{{ sid }}"
+                name="contact[email]"
+                placeholder="you@email.com"
+                class="elara-form__input"
+                aria-describedby="elara-form-error-{{ sid }}"
+              >
+              <button type="submit" class="elara-btn elara-btn--primary">{{ section.settings.email_button_text }}</button>
+            </div>
+            <p id="elara-form-error-{{ sid }}" class="elara-form__error" role="alert" hidden></p>
+            {%- if form.errors -%}
+              <p class="elara-form__error" role="alert">
+                {{ form.errors.messages | first | default: 'Please enter a valid email address.' }}
+              </p>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endform -%}
+
+        <p class="elara-email__fine-print">{{ section.settings.email_small_print }}</p>
+      </div>
+    </section>
+
+    <section class="elara-section elara-faq">
+      <div class="elara-container elara-section--narrow">
+        <p class="elara-eyebrow">{{ section.settings.faq_eyebrow }}</p>
+        <h2 class="elara-h2">{{ section.settings.faq_heading }}</h2>
+        <div class="elara-faq__list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'faq_item' -%}
+              <details class="elara-faq__item" {{ block.shopify_attributes }}>
+                <summary>{{ block.settings.question }}</summary>
+                <p>{{ block.settings.answer }}</p>
+              </details>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="elara-footer">
+    <div class="elara-container elara-footer__inner">
+      <p>{{ section.settings.footer_text }}</p>
+      <nav class="elara-footer__links" aria-label="Legal">
+        {%- if section.settings.footer_terms_url != blank -%}<a href="{{ section.settings.footer_terms_url }}">Terms</a>{%- endif -%}
+        {%- if section.settings.footer_privacy_url != blank -%}<a href="{{ section.settings.footer_privacy_url }}">Privacy</a>{%- endif -%}
+        {%- if section.settings.footer_contact_url != blank -%}<a href="{{ section.settings.footer_contact_url }}">Contact</a>{%- endif -%}
+      </nav>
+    </div>
+  </footer>
+</div>
+
+{% stylesheet %}
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+.elara {
+  --elara-cream: #F5EDE3;
+  --elara-terracotta: #C6522E;
+  --elara-espresso: #4A241A;
+  --elara-brown: #6E4A3A;
+  --elara-muted: #A8886F;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--elara-cream);
+  color: var(--elara-brown);
+  line-height: 1.55;
+}
+
+.elara *,
+.elara *::before,
+.elara *::after { box-sizing: border-box; }
+
+.elara img { max-width: 100%; display: block; }
+
+.elara a { color: inherit; text-decoration: none; }
+
+.elara .visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.elara :focus-visible {
+  outline: 2px solid var(--elara-terracotta);
+  outline-offset: 3px;
+}
+
+.elara-container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.elara-section { padding: 64px 0; }
+.elara-section--narrow .elara-container,
+.elara-section--narrow { max-width: 760px; }
+.elara-eyebrow {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--elara-terracotta);
+}
+.elara-h1, .elara-h2 {
+  color: var(--elara-espresso);
+  margin: 0 0 16px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.elara-h1 { font-size: 36px; letter-spacing: -0.01em; }
+.elara-h2 { font-size: 28px; }
+.elara-h2--on-dark { color: var(--elara-cream); }
+.elara-body { font-size: 16px; color: var(--elara-brown); }
+
+.elara-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+  white-space: nowrap;
+}
+.elara-btn--primary {
+  background: var(--elara-terracotta);
+  color: #fff;
+}
+.elara-btn--primary:hover { background: #a8431f; }
+.elara-btn--outline {
+  background: transparent;
+  border-color: var(--elara-terracotta);
+  color: var(--elara-terracotta);
+}
+.elara-btn--outline:hover { background: rgba(198, 82, 46, 0.08); }
+.elara-btn--small { padding: 10px 18px; font-size: 13px; }
+
+/* Header */
+.elara-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(245, 237, 227, 0.92);
+  backdrop-filter: saturate(180%) blur(6px);
+  border-bottom: 1px solid rgba(74, 36, 26, 0.08);
+}
+.elara-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+.elara-logo {
+  display: flex;
+  flex-direction: column;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--elara-espresso);
+}
+.elara-logo__descriptor {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--elara-muted);
+}
+.elara-nav { display: none; gap: 28px; font-size: 14px; font-weight: 500; }
+.elara-nav a { color: var(--elara-brown); }
+.elara-nav a:hover { color: var(--elara-terracotta); }
+
+@media (min-width: 768px) {
+  .elara-nav { display: flex; }
+}
+
+/* Hero */
+.elara-hero { padding: 48px 0 64px; }
+.elara-hero__inner {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+.elara-badge {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 6px 14px;
+  border: 1px solid var(--elara-terracotta);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--elara-terracotta);
+}
+.elara-hero__tagline {
+  margin: 0 0 20px;
+  font-size: 18px;
+  color: var(--elara-espresso);
+  font-weight: 500;
+}
+.elara-hero__paragraph { margin: 0 0 32px; font-size: 16px; max-width: 480px; }
+.elara-hero__actions { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.elara-price-note { margin: 0; font-size: 13px; color: var(--elara-muted); }
+.elara-hero__visual { display: flex; justify-content: center; }
+
+@media (min-width: 900px) {
+  .elara-hero__inner { grid-template-columns: 1.1fr 0.9fr; }
+  .elara-h1 { font-size: 48px; }
+}
+
+/* CSS-drawn coffee bag */
+.elara-bag {
+  position: relative;
+  width: 220px;
+  height: 300px;
+}
+.elara-bag__fold {
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 30px;
+  background: var(--elara-espresso);
+  border-radius: 8px 8px 0 0;
+  background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0 5px, transparent 5px 11px);
+}
+.elara-bag__body {
+  position: relative;
+  height: 100%;
+  margin-top: 22px;
+  border-radius: 4px 4px 18px 18px;
+  background: var(--elara-espresso);
+  box-shadow: inset 6px 0 14px -10px rgba(0, 0, 0, 0.5), inset -6px 0 14px -10px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--elara-cream);
+}
+.elara-bag__wordmark { font-size: 26px; font-weight: 700; letter-spacing: 0.14em; }
+.elara-bag__descriptor { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--elara-muted); }
+.elara-bag__weight { position: absolute; bottom: 18px; font-size: 11px; letter-spacing: 0.06em; color: var(--elara-muted); }
+.elara-bag__valve {
+  position: absolute;
+  top: 26px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* Trust bar */
+.elara-trust { border-top: 1px solid rgba(74, 36, 26, 0.1); border-bottom: 1px solid rgba(74, 36, 26, 0.1); }
+.elara-trust__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding: 24px 0;
+}
+.elara-trust__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--elara-espresso);
+  font-weight: 500;
+}
+.elara-trust__icon { width: 18px; height: 18px; flex-shrink: 0; color: var(--elara-terracotta); }
+
+@media (min-width: 768px) {
+  .elara-trust__inner { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Lion's mane */
+.elara-lions-mane__grid {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+.elara-lions-mane__img,
+.elara-lions-mane__placeholder {
+  border-radius: 12px;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.elara-lions-mane__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  background: rgba(74, 36, 26, 0.06);
+  border: 1px dashed var(--elara-muted);
+  color: var(--elara-muted);
+  font-size: 14px;
+}
+.elara-callout {
+  margin-top: 24px;
+  padding: 20px 22px;
+  border: 1px solid var(--elara-terracotta);
+  border-left: 4px solid var(--elara-terracotta);
+  border-radius: 8px;
+  background: rgba(198, 82, 46, 0.06);
+}
+.elara-callout__label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--elara-terracotta);
+}
+.elara-callout p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--elara-espresso);
+}
+
+@media (min-width: 900px) {
+  .elara-lions-mane__grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* History cards */
+.elara-history__grid {
+  margin-top: 8px;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+.elara-history__card {
+  padding: 24px;
+  border: 1px solid rgba(74, 36, 26, 0.12);
+  border-radius: 10px;
+  background: #fff;
+}
+.elara-history__card p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--elara-espresso);
+}
+
+@media (min-width: 768px) {
+  .elara-history__grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Science panel — visual highlight */
+.elara-science { padding: 48px 0 72px; }
+.elara-science__panel {
+  position: relative;
+  padding: 40px 28px;
+  border: 1px solid rgba(74, 36, 26, 0.15);
+  border-top: 4px solid var(--elara-terracotta);
+  border-radius: 12px;
+  background: #FBF7F0;
+}
+.elara-science__intro {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--elara-espresso);
+  margin: 0 0 24px;
+}
+.elara-science__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 16px;
+}
+.elara-science__list li {
+  padding-left: 22px;
+  position: relative;
+  font-size: 15px;
+}
+.elara-science__list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--elara-terracotta);
+}
+
+@media (min-width: 768px) {
+  .elara-science__panel { padding: 56px 64px; }
+}
+
+/* Email capture */
+.elara-email {
+  background: var(--elara-espresso);
+  padding: 72px 0;
+  text-align: center;
+}
+.elara-email__inner { max-width: 560px; }
+.elara-email__body { color: rgba(245, 237, 227, 0.85); margin: 0 0 8px; }
+.elara-email__spots {
+  margin: 0 0 28px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--elara-terracotta);
+  font-weight: 600;
+}
+.elara-form__row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.elara-form__input {
+  padding: 14px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 237, 227, 0.35);
+  background: rgba(245, 237, 227, 0.08);
+  color: var(--elara-cream);
+  font-size: 15px;
+  width: 100%;
+}
+.elara-form__input::placeholder { color: rgba(245, 237, 227, 0.5); }
+.elara-form__error {
+  margin: 12px 0 0;
+  color: #ffb4a2;
+  font-size: 14px;
+}
+.elara-form__error[hidden] { display: none; }
+.elara-form__success {
+  padding: 16px;
+  border-radius: 10px;
+  background: rgba(245, 237, 227, 0.1);
+  color: var(--elara-cream);
+  font-weight: 600;
+}
+.elara-email__fine-print {
+  margin: 20px 0 0;
+  font-size: 12px;
+  color: rgba(245, 237, 227, 0.6);
+}
+
+@media (min-width: 560px) {
+  .elara-form__row { flex-direction: row; }
+  .elara-form__row .elara-form__input { flex: 1; }
+}
+
+/* FAQ */
+.elara-faq__list { display: grid; gap: 12px; }
+.elara-faq__item {
+  padding: 18px 20px;
+  border: 1px solid rgba(74, 36, 26, 0.12);
+  border-radius: 10px;
+  background: #fff;
+}
+.elara-faq__item summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--elara-espresso);
+  list-style: none;
+}
+.elara-faq__item summary::-webkit-details-marker { display: none; }
+.elara-faq__item summary::after {
+  content: '+';
+  float: right;
+  color: var(--elara-terracotta);
+  font-weight: 700;
+}
+.elara-faq__item[open] summary::after { content: '\2212'; }
+.elara-faq__item p { margin: 12px 0 0; font-size: 15px; }
+
+/* Footer */
+.elara-footer { padding: 32px 0 48px; }
+.elara-footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  text-align: center;
+  font-size: 13px;
+  color: var(--elara-muted);
+}
+.elara-footer__links { display: flex; gap: 18px; }
+.elara-footer__links a:hover { color: var(--elara-terracotta); }
+
+@media (min-width: 640px) {
+  .elara-footer__inner { flex-direction: row; justify-content: space-between; text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .elara * { scroll-behavior: auto !important; }
+}
+{% endstylesheet %}
+
+{% javascript %}
+document.addEventListener('DOMContentLoaded', function () {
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('.elara-js-scroll').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      var href = link.getAttribute('href');
+      var section = href ? document.querySelector(href) : null;
+      if (!section) { return; }
+      event.preventDefault();
+      section.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+
+      var targetId = link.getAttribute('data-elara-scroll-target');
+      var target = targetId ? document.getElementById(targetId) : null;
+      if (target) {
+        window.setTimeout(function () {
+          target.focus();
+        }, reduceMotion ? 0 : 450);
+      }
+    });
+  });
+
+  document.querySelectorAll('.elara-form').forEach(function (form) {
+    form.addEventListener('submit', function (event) {
+      var input = form.querySelector('input[type="email"]');
+      var error = form.querySelector('.elara-form__error');
+      if (!input) { return; }
+
+      if (!EMAIL_RE.test(input.value.trim())) {
+        event.preventDefault();
+        if (error) {
+          error.textContent = 'Please enter a valid email address.';
+          error.hidden = false;
+        }
+        input.focus();
+      } else if (error) {
+        error.hidden = true;
+      }
+    });
+  });
+});
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "ELARA landing",
+  "settings": [
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "color_cream", "label": "Background (cream)", "default": "#F5EDE3" },
+    { "type": "color", "id": "color_terracotta", "label": "Accent (terracotta)", "default": "#C6522E" },
+    { "type": "color", "id": "color_espresso", "label": "Headings (espresso)", "default": "#4A241A" },
+    { "type": "color", "id": "color_secondary_brown", "label": "Body text (secondary brown)", "default": "#6E4A3A" },
+    { "type": "color", "id": "color_muted_brown", "label": "Muted brown", "default": "#A8886F" },
+
+    { "type": "header", "content": "Header" },
+    { "type": "text", "id": "nav_link_1_text", "label": "Nav link 1 label", "default": "The blend" },
+    { "type": "text", "id": "nav_link_2_text", "label": "Nav link 2 label", "default": "The science" },
+    { "type": "text", "id": "header_cta_text", "label": "Header button label", "default": "Get early access" },
+
+    { "type": "header", "content": "Hero" },
+    { "type": "text", "id": "hero_badge_text", "label": "Badge text", "default": "First batch — limited to 300 founding members" },
+    { "type": "text", "id": "hero_headline", "label": "Headline", "default": "Coffee that works" },
+    { "type": "text", "id": "hero_tagline", "label": "Sub-line", "default": "Functional coffee with lion's mane" },
+    { "type": "textarea", "id": "hero_paragraph", "label": "Hero paragraph", "default": "Specialty single-origin arabica blended with 1,000 mg of lion's mane fruiting-body extract per cup. Real coffee, brewed like coffee — not a pill." },
+    { "type": "text", "id": "hero_cta_text", "label": "Primary CTA label", "default": "Join the first batch — save 20%" },
+    { "type": "text", "id": "hero_price_note", "label": "Price note", "default": "€35 → €28 founding price · Ships in 6–8 weeks" },
+
+    { "type": "header", "content": "What is functional coffee" },
+    { "type": "text", "id": "explainer_eyebrow", "label": "Eyebrow", "default": "The category" },
+    { "type": "text", "id": "explainer_heading", "label": "Heading", "default": "What is functional coffee" },
+    { "type": "textarea", "id": "explainer_body", "label": "Body", "default": "Real coffee blended with plant and mushroom extracts that have been valued for centuries. It's brewed and drunk exactly like any other coffee — no new ritual, no new habit." },
+
+    { "type": "header", "content": "Meet lion's mane" },
+    { "type": "text", "id": "lions_mane_eyebrow", "label": "Eyebrow", "default": "The ingredient" },
+    { "type": "text", "id": "lions_mane_heading", "label": "Heading", "default": "Meet lion's mane" },
+    { "type": "image_picker", "id": "lions_mane_image", "label": "Lion's mane photo", "info": "Upload a licensed photo of Hericium erinaceus. A placeholder shows until you do." },
+    { "type": "textarea", "id": "lions_mane_body", "label": "Body", "default": "Hericium erinaceus grows in white, cascading spines and is edible. We use a water extract of the fruiting body — standardised for beta-glucans — and every batch is tested." },
+    { "type": "textarea", "id": "lions_mane_callout_text", "label": "Differentiator callout", "default": "Fruiting-body extract, standardised for beta-glucans — never mycelium-on-grain filler." },
+
+    { "type": "header", "content": "Used for centuries" },
+    { "type": "text", "id": "history_eyebrow", "label": "Eyebrow", "default": "Not a trend" },
+    { "type": "text", "id": "history_heading", "label": "Heading", "default": "Used for centuries" },
+
+    { "type": "header", "content": "What the science says" },
+    { "type": "text", "id": "science_eyebrow", "label": "Eyebrow", "default": "The evidence" },
+    { "type": "text", "id": "science_heading", "label": "Heading", "default": "What the science says" },
+    { "type": "textarea", "id": "science_intro", "label": "Intro line", "default": "We'll be straight with you: most studies so far are early-stage, in cells and animals." },
+
+    { "type": "header", "content": "This is coffee, not a supplement" },
+    { "type": "text", "id": "notsupp_eyebrow", "label": "Eyebrow", "default": "Format" },
+    { "type": "text", "id": "notsupp_heading", "label": "Heading", "default": "This is coffee, not a supplement" },
+    { "type": "textarea", "id": "notsupp_body", "label": "Body", "default": "No capsules. No gritty powder. No 12-ingredient stack. Just a bag of properly roasted specialty coffee that carries a full dose of lion's mane." },
+
+    { "type": "header", "content": "Email capture" },
+    { "type": "text", "id": "email_heading", "label": "Heading", "default": "Be one of the first 300" },
+    { "type": "textarea", "id": "email_body", "label": "Body", "default": "Our first batch is in production. Founding members get 20% off for life and a say in the final blend." },
+    { "type": "text", "id": "email_spots_left", "label": "Spots left note", "default": "217 of 300 founding spots left" },
+    { "type": "text", "id": "email_button_text", "label": "Button label", "default": "Join the list" },
+    { "type": "textarea", "id": "email_success_text", "label": "Success message", "default": "You're on the list — welcome to the first 300." },
+    { "type": "text", "id": "email_small_print", "label": "Small print", "default": "No spam. Cancel for a full refund anytime before shipping." },
+
+    { "type": "header", "content": "FAQ" },
+    { "type": "text", "id": "faq_eyebrow", "label": "Eyebrow", "default": "Questions" },
+    { "type": "text", "id": "faq_heading", "label": "Heading", "default": "Frequently asked questions" },
+
+    { "type": "header", "content": "Footer" },
+    { "type": "text", "id": "footer_text", "label": "Footer text", "default": "ELARA · Roasted and shipped from the Netherlands" },
+    { "type": "url", "id": "footer_terms_url", "label": "Terms link" },
+    { "type": "url", "id": "footer_privacy_url", "label": "Privacy link" },
+    { "type": "url", "id": "footer_contact_url", "label": "Contact link" }
+  ],
+  "blocks": [
+    {
+      "type": "trust_item",
+      "name": "Trust bar item",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Fruiting body, never mycelium" }
+      ]
+    },
+    {
+      "type": "history_card",
+      "name": "History card",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "1,000+ years in Chinese tradition" }
+      ]
+    },
+    {
+      "type": "science_point",
+      "name": "Science point",
+      "settings": [
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Hericenones and erinacines — in lab studies, shown to stimulate nerve growth factor (NGF) synthesis." }
+      ]
+    },
+    {
+      "type": "faq_item",
+      "name": "FAQ item",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Question" },
+        { "type": "textarea", "id": "answer", "label": "Answer", "default": "Answer" }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "presets": [
+    {
+      "name": "ELARA landing",
+      "blocks": [
+        { "type": "trust_item", "settings": { "text": "Fruiting body, never mycelium" } },
+        { "type": "trust_item", "settings": { "text": "Third-party tested" } },
+        { "type": "trust_item", "settings": { "text": "Roasted in the EU" } },
+        { "type": "trust_item", "settings": { "text": "Letterbox delivery" } },
+        { "type": "history_card", "settings": { "text": "1,000+ years in Chinese tradition" } },
+        { "type": "history_card", "settings": { "text": "Yamabushitake in Japan (named after mountain monks)" } },
+        { "type": "history_card", "settings": { "text": "A prized food across East Asia" } },
+        { "type": "science_point", "settings": { "text": "Hericenones and erinacines — in lab studies, shown to stimulate nerve growth factor (NGF) synthesis." } },
+        { "type": "science_point", "settings": { "text": "A growing body of research, including early human trials — though much more is needed." } },
+        { "type": "science_point", "settings": { "text": "Our position: no health claims, ever. Just very good coffee with a properly dosed, lab-tested extract — a Certificate of Analysis is published for every batch." } },
+        { "type": "faq_item", "settings": { "question": "Does it taste like mushrooms?", "answer": "No. It's a water extract used at a dose that disappears into a specialty roast." } },
+        { "type": "faq_item", "settings": { "question": "What exactly is in the blend?", "answer": "100% arabica plus a lion's mane fruiting-body extract, standardised for beta-glucans. Every batch ships with its own Certificate of Analysis." } },
+        { "type": "faq_item", "settings": { "question": "When will my order ship?", "answer": "The first batch ships in 6–8 weeks. You can get a full refund anytime before it ships." } },
+        { "type": "faq_item", "settings": { "question": "Can I skip a delivery?", "answer": "Yes — skip, pause or cancel in one click, anytime." } }
+      ]
+    }
+  ]
+}
+{% endschema %}
