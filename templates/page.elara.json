@@ -5,7 +5,7 @@
       "blocks": {
         "trust-1": { "type": "trust_item", "settings": { "text": "Fruiting body, never mycelium" } },
         "trust-2": { "type": "trust_item", "settings": { "text": "Third-party tested" } },
-        "trust-3": { "type": "trust_item", "settings": { "text": "Roasted in the EU" } },
+        "trust-3": { "type": "trust_item", "settings": { "text": "European brand — roasted in the Netherlands" } },
         "trust-4": { "type": "trust_item", "settings": { "text": "Letterbox delivery" } },
         "history-1": { "type": "history_card", "settings": { "text": "1,000+ years in Chinese tradition" } },
         "history-2": { "type": "history_card", "settings": { "text": "Yamabushitake in Japan (named after mountain monks)" } },

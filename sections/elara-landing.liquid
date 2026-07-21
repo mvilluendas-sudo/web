@@ -78,6 +78,25 @@
         <p class="elara-eyebrow">{{ section.settings.explainer_eyebrow }}</p>
         <h2 class="elara-h2">{{ section.settings.explainer_heading }}</h2>
         <p class="elara-body">{{ section.settings.explainer_body }}</p>
+
+        <div class="elara-compare">
+          <p class="elara-compare__heading">{{ section.settings.compare_heading }}</p>
+          <div class="elara-compare__grid">
+            <div class="elara-compare__card">
+              <span class="elara-compare__label">{{ section.settings.compare_regular_label }}</span>
+              <p>{{ section.settings.compare_regular_text }}</p>
+            </div>
+            <div class="elara-compare__card elara-compare__card--highlight">
+              <span class="elara-compare__label">{{ section.settings.compare_functional_label }}</span>
+              <p>{{ section.settings.compare_functional_text }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="elara-callout elara-callout--note">
+          <span class="elara-callout__label">{{ section.settings.soluble_note_label }}</span>
+          <p>{{ section.settings.soluble_note_text }}</p>
+        </div>
       </div>
     </section>
 
@@ -502,6 +521,51 @@
   font-weight: 600;
   color: var(--elara-espresso);
 }
+.elara-callout--note {
+  border-color: rgba(74, 36, 26, 0.2);
+  border-left-color: var(--elara-muted);
+  background: rgba(74, 36, 26, 0.04);
+}
+.elara-callout--note .elara-callout__label { color: var(--elara-muted); }
+.elara-callout--note p { font-weight: 500; color: var(--elara-brown); }
+
+/* Regular vs. functional coffee comparison */
+.elara-compare { margin-top: 32px; }
+.elara-compare__heading {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--elara-espresso);
+}
+.elara-compare__grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr;
+}
+.elara-compare__card {
+  padding: 18px 20px;
+  border: 1px solid rgba(74, 36, 26, 0.14);
+  border-radius: 10px;
+  background: #fff;
+}
+.elara-compare__card--highlight {
+  border-color: var(--elara-terracotta);
+  background: rgba(198, 82, 46, 0.05);
+}
+.elara-compare__label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--elara-espresso);
+}
+.elara-compare__card--highlight .elara-compare__label { color: var(--elara-terracotta); }
+.elara-compare__card p { margin: 0; font-size: 14px; }
+
+@media (min-width: 600px) {
+  .elara-compare__grid { grid-template-columns: 1fr 1fr; }
+}
 
 @media (min-width: 900px) {
   .elara-lions-mane__grid { grid-template-columns: 1fr 1fr; }
@@ -748,6 +812,13 @@ document.addEventListener('DOMContentLoaded', function () {
     { "type": "text", "id": "explainer_eyebrow", "label": "Eyebrow", "default": "The category" },
     { "type": "text", "id": "explainer_heading", "label": "Heading", "default": "What is functional coffee" },
     { "type": "textarea", "id": "explainer_body", "label": "Body", "default": "Real coffee blended with plant and mushroom extracts that have been valued for centuries. It's brewed and drunk exactly like any other coffee — no new ritual, no new habit." },
+    { "type": "text", "id": "compare_heading", "label": "Comparison heading", "default": "Regular coffee vs. coffee with mushrooms" },
+    { "type": "text", "id": "compare_regular_label", "label": "Comparison — left label", "default": "Regular coffee" },
+    { "type": "textarea", "id": "compare_regular_text", "label": "Comparison — left text", "default": "Roasted arabica beans, ground and brewed. Delivers caffeine and alertness — nothing else added." },
+    { "type": "text", "id": "compare_functional_label", "label": "Comparison — right label", "default": "Coffee with mushrooms (ELARA)" },
+    { "type": "textarea", "id": "compare_functional_text", "label": "Comparison — right text", "default": "The same real, roasted arabica — blended with a measured dose of lion's mane fruiting-body extract before grinding. Brewed and drunk exactly the same way." },
+    { "type": "text", "id": "soluble_note_label", "label": "Soluble-coffee note — label", "default": "Worth knowing" },
+    { "type": "textarea", "id": "soluble_note_text", "label": "Soluble-coffee note — text", "default": "Most functional coffee on the market is instant, soluble powder — not real brewed coffee. ELARA is ground specialty-grade arabica: real coffee, real crema, real ritual." },
 
     { "type": "header", "content": "Meet lion's mane" },
     { "type": "text", "id": "lions_mane_eyebrow", "label": "Eyebrow", "default": "The ingredient" },
@@ -828,7 +899,7 @@ document.addEventListener('DOMContentLoaded', function () {
       "blocks": [
         { "type": "trust_item", "settings": { "text": "Fruiting body, never mycelium" } },
         { "type": "trust_item", "settings": { "text": "Third-party tested" } },
-        { "type": "trust_item", "settings": { "text": "Roasted in the EU" } },
+        { "type": "trust_item", "settings": { "text": "European brand — roasted in the Netherlands" } },
         { "type": "trust_item", "settings": { "text": "Letterbox delivery" } },
         { "type": "history_card", "settings": { "text": "1,000+ years in Chinese tradition" } },
         { "type": "history_card", "settings": { "text": "Yamabushitake in Japan (named after mountain monks)" } },
