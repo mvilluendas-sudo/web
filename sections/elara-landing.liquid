@@ -9,6 +9,10 @@
   3) Once a manufacturer and delivery date are confirmed, replace the
      founding-member email waitlist below with a real product + paid
      pre-order checkout.
+  4) The header/hero logo below is a hand-built SVG recreation of the
+     ELARA wordmark (orbit + wordmark + "Functional Coffee" caption).
+     If you have the original vector logo file, it can replace this
+     inline <svg> one-for-one.
 {% endcomment %}
 
 {%- liquid
@@ -19,7 +23,16 @@
 
   <header class="elara-header">
     <div class="elara-container elara-header__inner">
-      <a href="#elara-top-{{ sid }}" class="elara-logo">ELARA<span class="elara-logo__descriptor">Functional Coffee</span></a>
+      <a href="#elara-top-{{ sid }}" class="elara-logo" aria-label="ELARA — Functional Coffee">
+        <svg viewBox="0 0 480 190" class="elara-logo__mark" role="img" aria-hidden="true" focusable="false">
+          <g transform="rotate(-12 240 88)">
+            <ellipse cx="240" cy="88" rx="206" ry="50" fill="none" stroke="var(--elara-terracotta)" stroke-width="4"/>
+            <circle cx="426" cy="66" r="13" fill="var(--elara-terracotta)"/>
+          </g>
+          <text x="240" y="108" text-anchor="middle" font-family="'Poppins', sans-serif" font-weight="700" font-size="72" letter-spacing="1" fill="var(--elara-espresso)">ELARA</text>
+          <text x="240" y="152" text-anchor="middle" font-family="'Poppins', sans-serif" font-weight="600" font-size="17" letter-spacing="6" fill="var(--elara-muted)">FUNCTIONAL COFFEE</text>
+        </svg>
+      </a>
       <nav class="elara-nav" aria-label="Section navigation">
         <a href="#elara-blend-{{ sid }}">{{ section.settings.nav_link_1_text }}</a>
         <a href="#elara-science-{{ sid }}">{{ section.settings.nav_link_2_text }}</a>
@@ -171,6 +184,60 @@
         <p class="elara-body">{{ section.settings.notsupp_body }}</p>
       </div>
     </section>
+
+    <section class="elara-section elara-ritual">
+      <div class="elara-container elara-section--narrow">
+        <p class="elara-eyebrow">{{ section.settings.ritual_eyebrow }}</p>
+        <h2 class="elara-h2">{{ section.settings.ritual_heading }}</h2>
+        <ol class="elara-ritual__list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'ritual_step' -%}
+              <li class="elara-ritual__step" {{ block.shopify_attributes }}>
+                <span class="elara-ritual__index" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+                <span class="elara-ritual__label">{{ block.settings.label }}</span>
+                <p>{{ block.settings.text }}</p>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ol>
+      </div>
+    </section>
+
+    <section class="elara-section elara-note">
+      <div class="elara-container elara-section--narrow">
+        <p class="elara-eyebrow">{{ section.settings.note_eyebrow }}</p>
+        <blockquote class="elara-note__quote">
+          <p>{{ section.settings.note_body }}</p>
+          <footer class="elara-note__signature">{{ section.settings.note_signature }}</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="elara-section elara-roadmap">
+      <div class="elara-container elara-section--narrow">
+        <p class="elara-eyebrow">{{ section.settings.roadmap_eyebrow }}</p>
+        <h2 class="elara-h2">{{ section.settings.roadmap_heading }}</h2>
+        <ol class="elara-roadmap__list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'roadmap_step' -%}
+              <li class="elara-roadmap__step {% if block.settings.status == 'done' %}is-done{% elsif block.settings.status == 'current' %}is-current{% endif %}" {{ block.shopify_attributes }}>
+                <span class="elara-roadmap__dot" aria-hidden="true"></span>
+                <span class="elara-roadmap__text">{{ block.settings.text }}</span>
+                {%- if block.settings.status == 'done' -%}
+                  <span class="elara-roadmap__status">Done</span>
+                {%- elsif block.settings.status == 'current' -%}
+                  <span class="elara-roadmap__status">In progress</span>
+                {%- endif -%}
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ol>
+      </div>
+    </section>
+
+    <div class="elara-orbit-divider" aria-hidden="true">
+      <svg viewBox="0 0 60 30"><g transform="rotate(-12 30 15)"><ellipse cx="30" cy="15" rx="26" ry="8" fill="none" stroke="var(--elara-terracotta)" stroke-width="2"/><circle cx="50" cy="10" r="2.6" fill="var(--elara-terracotta)"/></g></svg>
+    </div>
 
     <section class="elara-email" id="elara-email-{{ sid }}">
       <div class="elara-container elara-email__inner">
@@ -353,21 +420,12 @@
   padding-top: 16px;
   padding-bottom: 16px;
 }
-.elara-logo {
-  display: flex;
-  flex-direction: column;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--elara-espresso);
-}
-.elara-logo__descriptor {
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--elara-muted);
-}
+.elara-logo { display: flex; align-items: center; }
+.elara-logo__mark { width: 132px; height: auto; display: block; }
+
+/* Orbit motif — reused from the logo mark as a section-break signature */
+.elara-orbit-divider { display: flex; justify-content: center; padding: 8px 0 0; }
+.elara-orbit-divider svg { width: 46px; height: auto; opacity: 0.8; }
 .elara-nav { display: none; gap: 28px; font-size: 14px; font-weight: 500; }
 .elara-nav a { color: var(--elara-brown); }
 .elara-nav a:hover { color: var(--elara-terracotta); }
@@ -693,6 +751,99 @@
   .elara-form__row .elara-form__input { flex: 1; }
 }
 
+/* The ritual */
+.elara-ritual__list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 20px;
+}
+.elara-ritual__step {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: baseline;
+  column-gap: 14px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(74, 36, 26, 0.1);
+}
+.elara-ritual__step:last-child { border-bottom: none; padding-bottom: 0; }
+.elara-ritual__index {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--elara-muted);
+  font-variant-numeric: tabular-nums;
+}
+.elara-ritual__label {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--elara-espresso);
+}
+.elara-ritual__step p { grid-column: 1 / -1; margin: 6px 0 0; font-size: 15px; }
+
+@media (min-width: 640px) {
+  .elara-ritual__step { grid-template-columns: 2rem 8rem 1fr; }
+  .elara-ritual__step p { grid-column: 3; margin: 0; }
+}
+
+/* Brand note */
+.elara-note__quote { margin: 0; }
+.elara-note__quote p {
+  margin: 0 0 20px;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--elara-espresso);
+  line-height: 1.5;
+  font-style: italic;
+}
+.elara-note__signature {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--elara-muted);
+  font-style: normal;
+}
+
+/* Launch roadmap */
+.elara-roadmap__list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+.elara-roadmap__step {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(74, 36, 26, 0.1);
+}
+.elara-roadmap__step:last-child { border-bottom: none; }
+.elara-roadmap__dot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(74, 36, 26, 0.2);
+}
+.elara-roadmap__step.is-done .elara-roadmap__dot { background: var(--elara-espresso); }
+.elara-roadmap__step.is-current .elara-roadmap__dot {
+  background: var(--elara-terracotta);
+  box-shadow: 0 0 0 4px rgba(198, 82, 46, 0.18);
+}
+.elara-roadmap__text { flex: 1; font-size: 15px; color: var(--elara-brown); }
+.elara-roadmap__step.is-done .elara-roadmap__text { color: var(--elara-muted); }
+.elara-roadmap__step.is-current .elara-roadmap__text { color: var(--elara-espresso); font-weight: 600; }
+.elara-roadmap__status {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--elara-muted);
+}
+.elara-roadmap__step.is-current .elara-roadmap__status { color: var(--elara-terracotta); }
+
 /* FAQ */
 .elara-faq__list { display: grid; gap: 12px; }
 .elara-faq__item {
@@ -841,6 +992,19 @@ document.addEventListener('DOMContentLoaded', function () {
     { "type": "text", "id": "notsupp_heading", "label": "Heading", "default": "This is coffee, not a supplement" },
     { "type": "textarea", "id": "notsupp_body", "label": "Body", "default": "No capsules. No gritty powder. No 12-ingredient stack. Just a bag of properly roasted specialty coffee that carries a full dose of lion's mane." },
 
+    { "type": "header", "content": "The ritual" },
+    { "type": "text", "id": "ritual_eyebrow", "label": "Eyebrow", "default": "How to make it" },
+    { "type": "text", "id": "ritual_heading", "label": "Heading", "default": "The ritual doesn't change" },
+
+    { "type": "header", "content": "Brand note" },
+    { "type": "text", "id": "note_eyebrow", "label": "Eyebrow", "default": "From the team" },
+    { "type": "textarea", "id": "note_body", "label": "Quote", "default": "We didn't want to build a supplement brand that happens to sell coffee. We wanted real, specialty-grade coffee — the kind worth drinking on its own — with a proper, tested dose of lion's mane blended in. No capsules, no shortcuts, no claims we can't stand behind. Just good coffee, made a little differently, roasted and shipped from the Netherlands." },
+    { "type": "text", "id": "note_signature", "label": "Signature", "default": "— The ELARA team" },
+
+    { "type": "header", "content": "Launch roadmap" },
+    { "type": "text", "id": "roadmap_eyebrow", "label": "Eyebrow", "default": "The launch" },
+    { "type": "text", "id": "roadmap_heading", "label": "Heading", "default": "Where we are right now" },
+
     { "type": "header", "content": "Email capture" },
     { "type": "text", "id": "email_heading", "label": "Heading", "default": "Be one of the first 300" },
     { "type": "textarea", "id": "email_body", "label": "Body", "default": "Our first batch is in production. Founding members get 20% off for life and a say in the final blend." },
@@ -882,6 +1046,32 @@ document.addEventListener('DOMContentLoaded', function () {
       ]
     },
     {
+      "type": "ritual_step",
+      "name": "Ritual step",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Step label", "default": "Scoop" },
+        { "type": "textarea", "id": "text", "label": "Step text", "default": "One scoop — same amount as your regular ground coffee." }
+      ]
+    },
+    {
+      "type": "roadmap_step",
+      "name": "Roadmap step",
+      "settings": [
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Blend finalised" },
+        {
+          "type": "select",
+          "id": "status",
+          "label": "Status",
+          "options": [
+            { "value": "done", "label": "Done" },
+            { "value": "current", "label": "In progress" },
+            { "value": "upcoming", "label": "Upcoming" }
+          ],
+          "default": "upcoming"
+        }
+      ]
+    },
+    {
       "type": "faq_item",
       "name": "FAQ item",
       "settings": [
@@ -907,6 +1097,13 @@ document.addEventListener('DOMContentLoaded', function () {
         { "type": "science_point", "settings": { "text": "Hericenones and erinacines — in lab studies, shown to stimulate nerve growth factor (NGF) synthesis." } },
         { "type": "science_point", "settings": { "text": "A growing body of research, including early human trials — though much more is needed." } },
         { "type": "science_point", "settings": { "text": "Our position: no health claims, ever. Just very good coffee with a properly dosed, lab-tested extract — a Certificate of Analysis is published for every batch." } },
+        { "type": "ritual_step", "settings": { "label": "Scoop", "text": "One scoop — same amount as your regular ground coffee." } },
+        { "type": "ritual_step", "settings": { "label": "Brew", "text": "Filter, moka pot, French press or espresso. However you already brew." } },
+        { "type": "ritual_step", "settings": { "label": "Drink", "text": "No new ritual. Just your coffee, with lion's mane already in it." } },
+        { "type": "roadmap_step", "settings": { "text": "Blend finalised", "status": "done" } },
+        { "type": "roadmap_step", "settings": { "text": "Lab-tested, Certificate of Analysis in hand", "status": "done" } },
+        { "type": "roadmap_step", "settings": { "text": "Roasting the first batch", "status": "current" } },
+        { "type": "roadmap_step", "settings": { "text": "Shipping to founding members", "status": "upcoming" } },
         { "type": "faq_item", "settings": { "question": "Does it taste like mushrooms?", "answer": "No. It's a water extract used at a dose that disappears into a specialty roast." } },
         { "type": "faq_item", "settings": { "question": "What exactly is in the blend?", "answer": "100% arabica plus a lion's mane fruiting-body extract, standardised for beta-glucans. Every batch ships with its own Certificate of Analysis." } },
         { "type": "faq_item", "settings": { "question": "When will my order ship?", "answer": "The first batch ships in 6–8 weeks. You can get a full refund anytime before it ships." } },
